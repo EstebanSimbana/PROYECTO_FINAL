@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Violetta: arreglos florales para celebrar, agradecer y acompañar momentos especiales.">
+  <meta name="theme-color" content="#f8f5ef">
+  <title>Violetta | Flores que hablan por ti</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body class="antialiased selection:bg-violet-500 selection:text-white">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Violetta, inicio">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>Violetta <strong>Floral</strong></span>
+      </a>
+
+      <div class="header-actions">
+        <button class="cart-trigger" type="button" data-open-cart aria-haspopup="dialog" aria-controls="cart-panel">
+          <span aria-hidden="true">🛒</span>
+          <span class="sr-only min-[400px]:not-sr-only">Carrito</span>
+          <span class="cart-badge" data-cart-count aria-label="Productos en el carrito">0</span>
+        </button>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+          <span class="sr-only">Abrir menú</span>
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal" aria-hidden="true" data-nav>
+        <a href="#coleccion">Colección</a>
+        <a href="#ocasiones">Ocasiones</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#pedido">Finalizar pedido</a>
+        <button class="button button-small desktop-cart" type="button" data-open-cart>Ver carrito</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <img class="hero-image" src="assets/img/hero-violetta.png" alt="Ramo de rosas coral, ranúnculos rosados y flores blancas en un jarrón verde" width="1536" height="1024">
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="eyebrow">Flores frescas · Compra en línea</p>
+        <h1 id="hero-title">Flores que hablan por ti.</h1>
+        <p class="hero-copy">Elige el arreglo perfecto, agrégalo a tu carrito y prepara un detalle inolvidable.</p>
+        <div class="hero-actions">
+          <a class="button" href="#coleccion">Ver colección</a>
+          <button class="text-link text-button" type="button" data-open-cart>Revisar carrito <span aria-hidden="true">→</span></button>
+        </div>
+        <ul class="hero-notes" aria-label="Beneficios del servicio">
+          <li>Flores seleccionadas</li>
+          <li>Arreglos para cada ocasión</li>
+          <li>Compra sencilla</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="occasion-strip" id="ocasiones" aria-labelledby="occasions-title">
+      <div class="container">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="eyebrow">Encuentra el gesto perfecto</p>
+            <h2 id="occasions-title">Una flor para cada historia</h2>
+          </div>
+          <a class="text-link" href="#coleccion">Explorar todo <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="occasion-grid">
+          <a href="#coleccion" data-filter-link="amor"><span aria-hidden="true">01</span><strong>Amor</strong><small>Detalles que acercan</small></a>
+          <a href="#coleccion" data-filter-link="cumpleanos"><span aria-hidden="true">02</span><strong>Cumpleaños</strong><small>Color para celebrar</small></a>
+          <a href="#coleccion" data-filter-link="gratitud"><span aria-hidden="true">03</span><strong>Gratitud</strong><small>Un gracias inolvidable</small></a>
+          <a href="#coleccion" data-filter-link="serenidad"><span aria-hidden="true">04</span><strong>Serenidad</strong><small>Acompañar con respeto</small></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="collection section" id="coleccion" aria-labelledby="collection-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Favoritos de temporada</p>
+            <h2 id="collection-title">Arreglos hechos para emocionar</h2>
+          </div>
+          <p>Descubre arreglos pensados para celebrar, agradecer, acompañar y sorprender a alguien especial.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filtrar arreglos">
+          <button class="filter-button is-active" type="button" data-filter="todos" aria-pressed="true" aria-current="true">Todos</button>
+          <button class="filter-button" type="button" data-filter="amor" aria-pressed="false">Amor</button>
+          <button class="filter-button" type="button" data-filter="cumpleanos" aria-pressed="false">Cumpleaños</button>
+          <button class="filter-button" type="button" data-filter="gratitud" aria-pressed="false">Gratitud</button>
+          <button class="filter-button" type="button" data-filter="serenidad" aria-pressed="false">Serenidad</button>
+        </div>
+
+        <p class="data-status sr-only" data-data-status role="status">Cargando catálogo…</p>
+        <div class="product-grid" data-product-grid aria-live="polite" aria-busy="false"></div>
+        <p class="filter-status sr-only" data-filter-status role="status"></p>
+      </div>
+    </section>
+
+    <section class="process section" id="como-funciona" aria-labelledby="process-title">
+      <div class="container process-layout">
+        <div class="process-intro">
+          <p class="eyebrow">Simple de principio a fin</p>
+          <h2 id="process-title">Tu detalle, en buenas manos.</h2>
+          <p>Selecciona un arreglo, ajusta la cantidad desde el carrito y revisa el total antes de confirmar tu pedido.</p>
+          <button class="button button-light" type="button" data-open-cart>Revisar mi carrito</button>
+        </div>
+        <ol class="process-list">
+          <li><span>01</span><div><h3>Elige</h3><p>Explora la colección y filtra por ocasión.</p></div></li>
+          <li><span>02</span><div><h3>Agrega</h3><p>Reúne tus arreglos favoritos en el carrito.</p></div></li>
+          <li><span>03</span><div><h3>Confirma</h3><p>Revisa cantidades, completa tus datos y confirma el pedido.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="testimonial section" aria-labelledby="testimonial-title">
+      <div class="container testimonial-layout">
+        <p class="quote-mark" aria-hidden="true">“</p>
+        <div>
+          <h2 class="sr-only" id="testimonial-title">Lo que dicen nuestros clientes</h2>
+          <blockquote>El arreglo llegó precioso y a la hora acordada. Se notaba el cuidado desde las flores hasta la tarjeta.</blockquote>
+          <p class="quote-author"><strong>Daniela R.</strong><span>Pedido de cumpleaños</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq section" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <div><p class="eyebrow">Antes de ordenar</p><h2 id="faq-title">Preguntas frecuentes</h2></div>
+        <div class="accordion">
+          <article>
+            <h3><button type="button" aria-expanded="false" aria-controls="faq-answer-1" id="faq-button-1"><span>¿El carrito se conserva si recargo?</span><span aria-hidden="true">+</span></button></h3>
+            <div class="answer" id="faq-answer-1" role="region" aria-labelledby="faq-button-1" hidden><p>Sí. Tu selección se conserva aunque recargues la página para que puedas continuar cuando quieras.</p></div>
+          </article>
+          <article>
+            <h3><button type="button" aria-expanded="false" aria-controls="faq-answer-2" id="faq-button-2"><span>¿Puedo cambiar la cantidad de un arreglo?</span><span aria-hidden="true">+</span></button></h3>
+            <div class="answer" id="faq-answer-2" role="region" aria-labelledby="faq-button-2" hidden><p>Sí. Puedes aumentar, disminuir o escribir la cantidad que deseas y el total se actualizará al instante.</p></div>
+          </article>
+          <article>
+            <h3><button type="button" aria-expanded="false" aria-controls="faq-answer-3" id="faq-button-3"><span>¿El sitio funciona en celular?</span><span aria-hidden="true">+</span></button></h3>
+            <div class="answer" id="faq-answer-3" role="region" aria-labelledby="faq-button-3" hidden><p>Sí. Puedes explorar la colección y preparar tu pedido cómodamente desde celular, tablet o computadora.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section" id="pedido" aria-labelledby="order-title">
+      <div class="container contact-layout">
+        <div class="contact-copy">
+          <p class="eyebrow">Último paso</p>
+          <h2 id="order-title">Prepara tu pedido.</h2>
+          <p>Completa los datos para identificar tu pedido y cuéntanos cómo quieres que sea ese momento especial.</p>
+          <ul>
+            <li>Revisa tu carrito antes de confirmar</li>
+            <li>Indica tus datos de contacto</li>
+            <li>Recibe un número de pedido al finalizar</li>
+          </ul>
+        </div>
+
+        <form class="contact-form" data-order-form novalidate>
+          <div class="field">
+            <label for="name">Nombre</label>
+            <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-help name-error" required>
+            <small id="name-help" class="hint">Escribe el nombre de quien realiza el pedido.</small>
+            <small class="error" id="name-error" data-error-for="name" aria-live="polite"></small>
+          </div>
+
+          <div class="field">
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" required>
+            <small class="error" id="email-error" data-error-for="email" aria-live="polite"></small>
+          </div>
+
+          <div class="field">
+            <label for="phone">WhatsApp</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="0991234567" aria-describedby="phone-help phone-error" required>
+            <small id="phone-help" class="hint">Ejemplo: 0991234567.</small>
+            <small class="error" id="phone-error" data-error-for="phone" aria-live="polite"></small>
+          </div>
+
+          <div class="field">
+            <label for="occasion">Ocasión</label>
+            <select id="occasion" name="occasion" aria-describedby="occasion-error" required>
+              <option value="">Selecciona una opción</option>
+              <option>Amor</option><option>Cumpleaños</option><option>Gratitud</option><option>Serenidad</option><option>Otra</option>
+            </select>
+            <small class="error" id="occasion-error" data-error-for="occasion" aria-live="polite"></small>
+          </div>
+
+          <div class="field">
+            <label for="contactPreference">¿Cómo prefieres recibir novedades del pedido?</label>
+            <select id="contactPreference" name="contactPreference" aria-describedby="contactPreference-error" required>
+              <option value="">Selecciona una opción</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="email">Correo electrónico</option>
+            </select>
+            <small class="error" id="contactPreference-error" data-error-for="contactPreference" aria-live="polite"></small>
+          </div>
+
+          <div class="field full-field">
+            <label for="message">Dedicatoria o indicaciones</label>
+            <textarea id="message" name="message" rows="4" maxlength="300" placeholder="Escribe una dedicatoria, colores preferidos o alguna indicación especial" aria-describedby="message-help message-error" required></textarea>
+            <small id="message-help" class="hint">Entre 10 y 300 caracteres.</small>
+            <small class="error" id="message-error" data-error-for="message" aria-live="polite"></small>
+          </div>
+
+          <button class="button" type="submit">Confirmar pedido</button>
+          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-overlay" data-cart-overlay hidden></div>
+  <aside class="cart-panel" id="cart-panel" data-cart-panel role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="cart-header">
+      <div>
+        <p class="eyebrow">Tu selección</p>
+        <h2 id="cart-title">Carrito</h2>
+      </div>
+      <button class="icon-button cart-close" type="button" data-close-cart aria-label="Cerrar carrito">×</button>
+    </div>
+
+    <p class="sr-only" data-cart-live role="status" aria-live="polite"></p>
+    <div class="cart-items" data-cart-items></div>
+
+    <div class="cart-summary">
+      <div><span>Subtotal</span><strong data-cart-subtotal>$0,00</strong></div>
+      <div><span>Entrega estimada</span><strong data-cart-delivery>$0,00</strong></div>
+      <div class="cart-total"><span>Total</span><strong data-cart-total>$0,00</strong></div>
+      <p class="cart-updated">Última actualización: <time data-cart-updated>Sin cambios todavía</time></p>
+      <div class="cart-summary-actions">
+        <button class="button" type="button" data-cart-checkout>Finalizar compra</button>
+        <button class="button-secondary" type="button" data-clear-cart>Vaciar carrito</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand brand-footer" href="#inicio"><span class="brand-mark" aria-hidden="true">V</span><span>Violetta <strong>Floral</strong></span></a>
+        <p>Arreglos florales con intención para acompañar tus momentos especiales.</p>
+      </div>
+      <nav aria-label="Enlaces del pie"><a href="#coleccion">Colección</a><a href="#ocasiones">Ocasiones</a><a href="#como-funciona">Cómo funciona</a><a href="#pedido">Finalizar pedido</a></nav>
+      <div><p class="footer-label">Violetta</p><span>Flores para celebrar</span><span>Detalles con intención</span><span>Pedidos en línea</span></div>
+    </div>
+    <div class="container footer-bottom"><p>© <span data-year></span> Violetta.</p><a href="#inicio">Volver arriba ↑</a></div>
+  </footer>
+</body>
+</html>

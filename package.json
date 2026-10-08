@@ -1,0 +1,14 @@
+{
+  "name": "violetta-carrito",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reto 1 - carrito de compras accesible con HTML5, Tailwind CSS y JavaScript ES6+",
+  "scripts": {
+    "dev": "tailwindcss -i ./assets/css/tailwind.css -o ./assets/css/styles.css --watch",
+    "build": "tailwindcss -i ./assets/css/tailwind.css -o ./assets/css/styles.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.13",
+    "tailwindcss": "^4.1.13"
+  }
+}
