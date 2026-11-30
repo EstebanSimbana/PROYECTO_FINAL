@@ -35,7 +35,7 @@ Abre [localhost:5050](http://localhost:5050/). El mismo puerto sirve la tienda y
 | `DATABASE_SCHEMA` | Esquema explícito de la aplicación. El despliegue de Violetta usa `violetta`. |
 | `PORT` | Puerto HTTP. Por defecto, 5050. Render asigna el puerto de producción. |
 | `CORS_ORIGINS` | Orígenes habilitados, separados por comas y sin rutas ni barra final. |
-| `DELIVERY_FEE` | Tarifa de entrega a domicilio en USD. Por defecto, 5.00. |
+| `DELIVERY_FEE` | Tarifa de entrega a domicilio en USD. Por defecto, 3.50. |
 | `IVA_PORCENTAJE` | Tasa de prueba usada al emitir el comprobante. Por defecto, 0. |
 | `SEED_ADMIN_EMAIL`, `SEED_ADMIN_ID`, `SEED_ADMIN_PASSWORD` | Datos de inicialización del primer administrador. El seed deja intacta la contraseña de una cuenta creada. |
 

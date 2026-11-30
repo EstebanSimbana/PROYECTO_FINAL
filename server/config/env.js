@@ -50,7 +50,7 @@ if (production && externalOrigins.some(value => !value.startsWith('https://'))) 
 
 export const env = {
   port, production, ownOrigins, externalOrigins,
-  deliveryFee: decimalSetting('DELIVERY_FEE', '5.00', 99999),
+  deliveryFee: decimalSetting('DELIVERY_FEE', '3.50', 99999),
   iva: decimalSetting('IVA_PORCENTAJE', '0', 100),
   databaseUrl
 };

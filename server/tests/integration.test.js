@@ -174,7 +174,7 @@ test('domicilio, transferencia pendiente y cancelación antes del cobro', async 
   }, expected: 201 });
   assert.equal(order.estado, 'PENDIENTE_PAGO');
   assert.equal(order.entrega.callePrincipal, 'Calle demostrativa');
-  assert.ok(order.costoEnvio > 0);
+  assert.equal(order.costoEnvio, Number(process.env.DELIVERY_FEE ?? 3.50));
   const path = '/pedidos/' + order.id;
   await call(path + '/pagos/' + order.pagos[0].id + '/referencia', { method: 'PATCH', token: customer, data: { referencia: 'REF-PRUEBA' } });
   const canceled = await call(path + '/cancelar', { method: 'PATCH', token: customer, data: {} });
