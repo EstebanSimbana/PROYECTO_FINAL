@@ -1,0 +1,70 @@
+[hidden] { display: none !important; }
+.account-trigger { white-space: nowrap; }
+.header-actions { order: 2; }
+.header-actions .account-trigger { min-height: 2.5rem; padding: .42rem .8rem; }
+.account-section :is(h3, h4, h5) { color: #362847; margin-block: 0 .6rem; }
+.account-section h3 { font-size: 1.35rem; font-weight: 750; }
+.account-section h4 { font-weight: 700; }
+.account-section :is(#mis-pedidos, #direcciones), #administracion, #pedido { scroll-margin-top: 6rem; }
+.account-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1rem; }
+.account-panel, .sheet-dialog { background: #fff; border: 1px solid #e4ddeb; border-radius: 1.25rem; padding: clamp(1rem, 3vw, 1.75rem); }
+.account-panel > :not(:last-child) { margin-bottom: .85rem; }
+.sheet-dialog { position: fixed; inset: 0; margin: auto; width: min(32rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); color: #292031; overflow: auto; }
+.sheet-dialog::backdrop, .cart-panel::backdrop { background: rgba(35, 24, 44, .54); }
+.sheet-dialog h2 { font-size: 1.4rem; font-weight: 750; }
+.sheet-dialog .cart-header { padding: 0 0 .75rem; }
+.sheet-dialog .panel-form { margin-block: .65rem; }
+.cart-panel { margin: 0 0 0 auto; max-width: 100%; max-height: 100dvh; top: 0; left: auto; right: 0; bottom: 0; }
+.cart-panel[open] { display: flex; transform: none; visibility: visible; }
+.cart-feedback { margin: .15rem 1.15rem .45rem; }
+.cart-feedback:empty { display: none; }
+.cart-summary .hint { margin: .35rem 0; }
+.cart-updated { font-size: .875rem; }
+.fields { display: grid; gap: .7rem; }
+fieldset.fields { padding: .75rem; border: 1px solid #ddd2e5; border-radius: .75rem; }
+fieldset.fields legend { padding-inline: .3rem; font-weight: 700; }
+.panel-form { display: grid; gap: .7rem; justify-items: stretch; }
+.panel-form > button { justify-self: start; }
+.field-pair, .inline-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; align-items: end; }
+.inline-form { margin: .75rem 0; }
+.inline-form > :is(.form-feedback, .full-field) { grid-column: 1 / -1; }
+.panel-form .field, .inline-form .field { min-width: 0; }
+.field select[multiple] { min-height: 8rem; }
+.checkbox { display: flex; align-items: center; gap: .5rem; }
+.checkbox input { appearance: auto; width: 1.2rem; height: 1.2rem; }
+.form-feedback, .hint, .secondary-text { font-size: .9rem; color: #594962; }
+.form-feedback:empty, .data-status:empty { display: none; }
+.status-error { color: #912343; }
+[aria-invalid="true"] { border-color: #a1274b !important; }
+.admin-nav, .panel-actions, .pager { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; margin-block: .8rem; }
+.admin-nav [aria-current="page"] { background: #593270; color: #fff; }
+.panel-details { margin-block: .75rem; border: 1px solid #e7dfeb; border-radius: .8rem; padding: .75rem 1rem; }
+.panel-details > summary { cursor: pointer; color: #48295d; font-weight: 700; }
+.panel-details[open] > summary { margin-bottom: .6rem; }
+.detail-list { display: grid; gap: .35rem; margin-block: .65rem; }
+.detail-list li { list-style: disc; margin-left: 1.2rem; }
+.data-table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.data-table :is(th, td) { border-bottom: 1px solid #ebe2ef; padding: .54rem .65rem; text-align: left; vertical-align: top; }
+.data-table th { background: #f5eff8; white-space: nowrap; }
+.data-table td { overflow-wrap: anywhere; }
+.table-scroll { width: 100%; overflow: auto; margin-block: .8rem; }
+.info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: .6rem; }
+.info-cards > div { background: #f5eff8; border-radius: .65rem; padding: .8rem; }
+.info-cards dd { color: #48295d; font-size: 1.5rem; font-weight: 750; }
+.recipe-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(5rem, 1fr) auto; align-items: end; gap: .5rem; }
+main, dialog { overflow-wrap: break-word; }
+.button:disabled, .button-secondary:disabled, .card-action:disabled { cursor: not-allowed; opacity: .65; }
+
+@media (max-width: 56rem) { .account-grid { grid-template-columns: 1fr; } }
+@media (max-width: 30rem) {
+  .header-actions { gap: .35rem; }
+  .header-actions .account-trigger { padding-inline: .5rem; font-size: .875rem; }
+  .recipe-row, .inline-form, .field-pair { grid-template-columns: 1fr; }
+}
+.header-actions { display: flex; }
+@media (min-width: 64rem) {
+  .header-actions .cart-trigger, .header-actions .menu-toggle { display: none; }
+}
+.cart-panel:not([open]) { display: none; }
+.cart-panel .cart-items { overflow-y: auto; }
+.account-section :is(.section-heading, #account-title, #admin-title) { scroll-margin-top: 6rem; }

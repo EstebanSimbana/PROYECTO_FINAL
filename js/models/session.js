@@ -1,0 +1,40 @@
+import { acceptToken, request, sessionExpired } from './api.js';
+
+export const session = new EventTarget();
+session.user = null;
+
+function setUser(user, token) {
+  session.user = user;
+  acceptToken(token);
+  session.dispatchEvent(new Event('change'));
+}
+
+sessionExpired.addEventListener('expired', () => {
+  if (session.user) {
+    setUser(null);
+    session.dispatchEvent(new Event('expired'));
+  }
+});
+
+export async function restoreSession() {
+  try {
+    const { usuario } = await request('/auth/me', { auth: false });
+    setUser(usuario);
+  } catch {
+    // La tienda y el catálogo también se pueden usar como invitado.
+  }
+}
+
+export async function enter(mode, data) {
+  const { usuario, token } = await request('/auth/' + mode, { method: 'POST', body: data, auth: false });
+  setUser(usuario, token);
+}
+
+export async function exit() {
+  await request('/auth/logout', { method: 'POST', auth: false });
+  setUser(null);
+}
+
+export const canShop = () => session.user?.roles.includes('CLI') ?? false;
+export const isAdmin = () => session.user?.roles.includes('ADM') ?? false;
+export const isOperator = () => isAdmin() || (session.user?.roles.includes('EMP') ?? false);

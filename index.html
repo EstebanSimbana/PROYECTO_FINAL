@@ -7,7 +7,10 @@
   <meta name="theme-color" content="#f8f5ef">
   <title>Violetta | Flores que hablan por ti</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; script-src 'self'; style-src 'self'; connect-src 'self' https://violetta-floristeria-api.onrender.com http://localhost:5050 http://127.0.0.1:5050; base-uri 'none'; object-src 'none'; form-action 'self'">
+  <meta name="violetta-api" content="https://violetta-floristeria-api.onrender.com">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/cuenta.css">
   <script type="module" src="js/app.js"></script>
 </head>
 <body class="antialiased selection:bg-violet-500 selection:text-white">
@@ -21,6 +24,7 @@
       </a>
 
       <div class="header-actions">
+        <button class="button-secondary account-trigger" type="button" data-account>Iniciar sesión</button>
         <button class="cart-trigger" type="button" data-open-cart aria-haspopup="dialog" aria-controls="cart-panel">
           <span aria-hidden="true">🛒</span>
           <span class="sr-only min-[400px]:not-sr-only">Carrito</span>
@@ -33,12 +37,12 @@
         </button>
       </div>
 
-      <nav class="main-nav" id="main-nav" aria-label="Navegación principal" aria-hidden="true" data-nav>
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal" data-nav>
         <a href="#coleccion">Colección</a>
         <a href="#ocasiones">Ocasiones</a>
         <a href="#como-funciona">Cómo funciona</a>
         <a href="#pedido">Finalizar pedido</a>
-        <button class="button button-small desktop-cart" type="button" data-open-cart>Ver carrito</button>
+        <button class="button button-small desktop-cart" type="button" data-open-cart aria-controls="cart-panel" aria-haspopup="dialog">Carrito <span class="cart-badge" data-cart-count>0</span></button>
       </nav>
     </div>
   </header>
@@ -99,8 +103,10 @@
           <button class="filter-button" type="button" data-filter="serenidad" aria-pressed="false">Serenidad</button>
         </div>
 
-        <p class="data-status sr-only" data-data-status role="status">Cargando catálogo…</p>
-        <div class="product-grid" data-product-grid aria-live="polite" aria-busy="false"></div>
+        <p class="data-status" data-data-status role="status">Cargando catálogo…</p>
+        <button type="button" class="button-secondary" data-retry-catalog hidden>Reintentar carga</button>
+        <div class="product-grid" data-product-grid aria-busy="true"></div>
+        <p data-empty-filter hidden>Esta ocasión no tiene arreglos disponibles.</p>
         <p class="filter-status sr-only" data-filter-status role="status"></p>
       </div>
     </section>
@@ -138,7 +144,7 @@
         <div class="accordion">
           <article>
             <h3><button type="button" aria-expanded="false" aria-controls="faq-answer-1" id="faq-button-1"><span>¿El carrito se conserva si recargo?</span><span aria-hidden="true">+</span></button></h3>
-            <div class="answer" id="faq-answer-1" role="region" aria-labelledby="faq-button-1" hidden><p>Sí. Tu selección se conserva aunque recargues la página para que puedas continuar cuando quieras.</p></div>
+            <div class="answer" id="faq-answer-1" role="region" aria-labelledby="faq-button-1" hidden><p>Sí. Inicia sesión con la misma cuenta para recuperar tus arreglos y continuar el pedido.</p></div>
           </article>
           <article>
             <h3><button type="button" aria-expanded="false" aria-controls="faq-answer-2" id="faq-button-2"><span>¿Puedo cambiar la cantidad de un arreglo?</span><span aria-hidden="true">+</span></button></h3>
@@ -160,67 +166,138 @@
           <p>Completa los datos para identificar tu pedido y cuéntanos cómo quieres que sea ese momento especial.</p>
           <ul>
             <li>Revisa tu carrito antes de confirmar</li>
-            <li>Indica tus datos de contacto</li>
-            <li>Recibe un número de pedido al finalizar</li>
+            <li>Selecciona retiro o entrega a domicilio</li>
+            <li>Consulta el estado en Mis pedidos</li>
           </ul>
         </div>
 
-        <form class="contact-form" data-order-form novalidate>
-          <div class="field">
-            <label for="name">Nombre</label>
-            <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-help name-error" required>
-            <small id="name-help" class="hint">Escribe el nombre de quien realiza el pedido.</small>
-            <small class="error" id="name-error" data-error-for="name" aria-live="polite"></small>
-          </div>
+        <div class="contact-form" data-checkout-guest>
+          <p data-checkout-message>Inicia sesión para guardar tu carrito y confirmar tu pedido.</p>
+          <button class="button" type="button" data-account data-checkout-account>Iniciar sesión</button>
+        </div>
 
-          <div class="field">
-            <label for="email">Correo electrónico</label>
-            <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" required>
-            <small class="error" id="email-error" data-error-for="email" aria-live="polite"></small>
-          </div>
-
-          <div class="field">
-            <label for="phone">WhatsApp</label>
-            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="0991234567" aria-describedby="phone-help phone-error" required>
-            <small id="phone-help" class="hint">Ejemplo: 0991234567.</small>
-            <small class="error" id="phone-error" data-error-for="phone" aria-live="polite"></small>
-          </div>
-
-          <div class="field">
-            <label for="occasion">Ocasión</label>
-            <select id="occasion" name="occasion" aria-describedby="occasion-error" required>
-              <option value="">Selecciona una opción</option>
-              <option>Amor</option><option>Cumpleaños</option><option>Gratitud</option><option>Serenidad</option><option>Otra</option>
+        <form class="contact-form" data-checkout hidden>
+          <label class="field"><span>Modalidad</span>
+            <select name="tipo" required>
+              <option value="RETIRO">Retiro en tienda</option>
+              <option value="DOMICILIO">Entrega a domicilio</option>
             </select>
-            <small class="error" id="occasion-error" data-error-for="occasion" aria-live="polite"></small>
-          </div>
-
-          <div class="field">
-            <label for="contactPreference">¿Cómo prefieres recibir novedades del pedido?</label>
-            <select id="contactPreference" name="contactPreference" aria-describedby="contactPreference-error" required>
-              <option value="">Selecciona una opción</option>
-              <option value="whatsapp">WhatsApp</option>
-              <option value="email">Correo electrónico</option>
+          </label>
+          <label class="field"><span>Fecha de entrega o retiro</span><input type="date" name="fechaProgramada" required></label>
+          <fieldset class="full-field fields" data-delivery-fields hidden disabled>
+            <legend>Datos de envío</legend>
+            <label class="field"><span>Dirección guardada</span><select name="direccionId" required></select></label>
+            <a href="#direcciones">Administrar direcciones</a>
+            <label class="field"><span>Destinatario</span><input name="nombreDestinatario" maxlength="100" required></label>
+            <label class="field"><span>Teléfono del destinatario</span><input name="telefonoDestinatario" type="tel" maxlength="15" required></label>
+            <label class="field"><span>Horario</span>
+              <select name="franja" required>
+                <option value="MANANA">Mañana</option><option value="TARDE">Tarde</option><option value="NOCHE">Noche</option>
+              </select>
+            </label>
+          </fieldset>
+          <label class="field"><span>Forma de pago</span>
+            <select name="metodoPago" required>
+              <option value="EFECTIVO">Efectivo al recibir</option>
+              <option value="TRANSFERENCIA">Transferencia de prueba</option>
+              <option value="TARJETA">Tarjeta de prueba</option>
             </select>
-            <small class="error" id="contactPreference-error" data-error-for="contactPreference" aria-live="polite"></small>
-          </div>
-
-          <div class="field full-field">
-            <label for="message">Dedicatoria o indicaciones</label>
-            <textarea id="message" name="message" rows="4" maxlength="300" placeholder="Escribe una dedicatoria, colores preferidos o alguna indicación especial" aria-describedby="message-help message-error" required></textarea>
-            <small id="message-help" class="hint">Entre 10 y 300 caracteres.</small>
-            <small class="error" id="message-error" data-error-for="message" aria-live="polite"></small>
-          </div>
-
-          <button class="button" type="submit">Confirmar pedido</button>
-          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+          </label>
+          <label class="field full-field"><span>Observaciones (opcional)</span><textarea name="observacion" maxlength="500" rows="2"></textarea></label>
+          <div class="full-field fields" data-dedications></div>
+          <p class="full-field" data-checkout-total></p>
+          <p class="hint full-field">Demostración académica. Utiliza datos ficticios. Los pagos son de prueba.</p>
+          <button class="button" type="submit" disabled>Confirmar pedido</button>
+          <p class="form-status full-field" data-checkout-status role="status"></p>
         </form>
+      </div>
+    </section>
+
+    <section class="section account-section" id="mi-cuenta" aria-labelledby="account-title" hidden>
+      <div class="container">
+        <div class="section-heading">
+          <div><h2 id="account-title" tabindex="-1">Mi cuenta</h2><p data-customer></p></div>
+          <button class="button-secondary" type="button" data-logout>Cerrar sesión</button>
+        </div>
+        <div class="account-grid">
+          <section class="account-panel" id="direcciones" aria-labelledby="addresses-title">
+            <h3 id="addresses-title">Mis direcciones</h3>
+            <button type="button" class="button-secondary" data-add-address>Agregar dirección</button>
+            <p role="status" data-address-status></p>
+            <div data-addresses></div>
+          </section>
+          <section class="account-panel" aria-labelledby="orders-title" id="mis-pedidos">
+            <h3 id="orders-title">Mis pedidos</h3>
+            <button type="button" class="button-secondary" data-refresh-orders>Actualizar pedidos</button>
+            <p role="status" data-orders-status></p>
+            <div data-orders></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section account-section" id="administracion" aria-labelledby="admin-title" hidden>
+      <div class="container">
+        <div class="section-heading">
+          <div><h2 id="admin-title" tabindex="-1">Administración</h2><p data-staff></p></div>
+          <button class="button-secondary" type="button" data-logout>Cerrar sesión</button>
+        </div>
+        <nav class="admin-nav" aria-label="Módulos administrativos" data-admin-nav></nav>
+        <section class="account-panel" aria-labelledby="module-title">
+          <h3 id="module-title" tabindex="-1">Resumen</h3>
+          <p role="status" data-admin-status></p>
+          <div data-admin-content></div>
+        </section>
       </div>
     </section>
   </main>
 
-  <div class="cart-overlay" data-cart-overlay hidden></div>
-  <aside class="cart-panel" id="cart-panel" data-cart-panel role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+  <dialog id="auth-dialog" class="sheet-dialog" aria-labelledby="auth-title">
+    <div class="cart-header"><h2 id="auth-title">Iniciar sesión</h2>
+      <button class="icon-button" type="button" data-close-dialog aria-label="Cerrar formulario de acceso">×</button>
+    </div>
+    <p class="hint" data-auth-hint></p>
+    <form class="panel-form" data-auth-form>
+      <fieldset class="fields" data-register-fields hidden disabled>
+        <legend>Datos de tu cuenta</legend>
+        <label class="field"><span>Cédula</span><input name="cedula" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></label>
+        <label class="field"><span>Nombre</span><input name="nombre" autocomplete="given-name" maxlength="60" required></label>
+        <label class="field"><span>Apellido</span><input name="apellido" autocomplete="family-name" maxlength="60" required></label>
+        <label class="field"><span>Teléfono (opcional)</span><input name="telefono" type="tel" autocomplete="tel" maxlength="15"></label>
+      </fieldset>
+      <label class="field"><span>Correo electrónico</span><input type="email" name="correo" autocomplete="username" maxlength="150" required></label>
+      <label class="field"><span>Contraseña</span><input type="password" name="password" autocomplete="current-password" maxlength="72" required></label>
+      <p class="hint" data-password-hint hidden>Usa al menos ocho caracteres, incluidas letras y números.</p>
+      <button class="button" type="submit">Entrar</button>
+      <p class="form-status" data-auth-status role="status"></p>
+    </form>
+    <button class="text-link text-button" type="button" data-toggle-auth>Crear cuenta</button>
+  </dialog>
+
+  <dialog id="address-dialog" class="sheet-dialog" aria-labelledby="address-title">
+    <div class="cart-header"><h2 id="address-title">Dirección de entrega</h2>
+      <button class="icon-button" type="button" data-close-dialog aria-label="Cerrar formulario de dirección">×</button>
+    </div>
+    <form class="panel-form" data-address-form>
+      <label class="field"><span>Alias (opcional)</span><input name="alias" maxlength="30" placeholder="Casa, oficina…"></label>
+      <div class="field-pair">
+        <label class="field"><span>Provincia</span><input name="provincia" maxlength="60" required></label>
+        <label class="field"><span>Ciudad</span><input name="ciudad" maxlength="60" required></label>
+      </div>
+      <label class="field"><span>Calle principal</span><input name="callePrincipal" maxlength="120" required></label>
+      <label class="field"><span>Calle secundaria (opcional)</span><input name="calleSecundaria" maxlength="120"></label>
+      <div class="field-pair">
+        <label class="field"><span>Sector (opcional)</span><input name="sector" maxlength="80"></label>
+        <label class="field"><span>Número (opcional)</span><input name="numeroDomicilio" maxlength="20"></label>
+      </div>
+      <label class="field"><span>Referencia (opcional)</span><input name="referencia" maxlength="250"></label>
+      <label class="checkbox"><input type="checkbox" name="principal" value="S"> Usar como dirección principal</label>
+      <button class="button" type="submit">Guardar dirección</button>
+      <p class="form-status" data-address-dialog-status role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog class="cart-panel" id="cart-panel" aria-labelledby="cart-title">
     <div class="cart-header">
       <div>
         <p class="eyebrow">Tu selección</p>
@@ -229,20 +306,20 @@
       <button class="icon-button cart-close" type="button" data-close-cart aria-label="Cerrar carrito">×</button>
     </div>
 
-    <p class="sr-only" data-cart-live role="status" aria-live="polite"></p>
+    <p class="cart-feedback" data-cart-live role="status"></p>
     <div class="cart-items" data-cart-items></div>
 
     <div class="cart-summary">
       <div><span>Subtotal</span><strong data-cart-subtotal>$0,00</strong></div>
       <div><span>Entrega estimada</span><strong data-cart-delivery>$0,00</strong></div>
       <div class="cart-total"><span>Total</span><strong data-cart-total>$0,00</strong></div>
-      <p class="cart-updated">Última actualización: <time data-cart-updated>Sin cambios todavía</time></p>
+      <p class="hint" data-cart-updated></p>
       <div class="cart-summary-actions">
         <button class="button" type="button" data-cart-checkout>Finalizar compra</button>
         <button class="button-secondary" type="button" data-clear-cart>Vaciar carrito</button>
       </div>
     </div>
-  </aside>
+  </dialog>
 
   <footer class="site-footer">
     <div class="container footer-grid">
