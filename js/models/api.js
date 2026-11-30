@@ -1,8 +1,7 @@
 const publishedOrigin = document.querySelector('meta[name="violetta-api"]')?.content;
-const separateLocal = location.port === '5500' && ['127.0.0.1', 'localhost'].includes(location.hostname);
-const base = location.hostname.endsWith('.github.io')
-  ? publishedOrigin + '/api/v1'
-  : separateLocal ? location.protocol + '//' + location.hostname + ':5050/api/v1' : '/api/v1';
+const local = ['127.0.0.1', 'localhost'].includes(location.hostname);
+const origin = local ? 'http://' + location.hostname + ':5050' : publishedOrigin;
+const base = origin + '/api/v1';
 let token;
 
 export function acceptToken(value) {
@@ -31,7 +30,7 @@ export async function request(path, options = {}) {
   try {
     response = await fetch(base + path, {
       method, headers, body: body === undefined ? undefined : JSON.stringify(body),
-      credentials: 'same-origin', signal: AbortSignal.timeout(65000)
+      credentials: 'omit', signal: AbortSignal.timeout(65000)
     });
   } catch {
     throw new RequestError('La API no respondió. Comprueba tu conexión y vuelve a intentar.', 0);
