@@ -4,9 +4,10 @@ services:
     runtime: node
     plan: free
     region: oregon
+    repo: https://github.com/EstebanSimbana/VIOLETTA_BACKEND
     branch: main
-    buildCommand: npm ci --prefix server && npm --prefix server run db:generate
-    startCommand: npm --prefix server run db:deploy && npm --prefix server run db:seed && npm --prefix server start
+    buildCommand: npm ci && npm run db:generate
+    startCommand: npm run db:deploy && npm run db:seed && npm start
     healthCheckPath: /api/v1/salud
     envVars:
       - key: NODE_VERSION
