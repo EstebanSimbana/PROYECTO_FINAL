@@ -14,8 +14,9 @@
 .sheet-dialog h2 { font-size: 1.4rem; font-weight: 750; }
 .sheet-dialog .cart-header { padding: 0 0 .75rem; }
 .sheet-dialog .panel-form { margin-block: .65rem; }
+.sheet-dialog .text-button { color: #593270; }
 .cart-panel { margin: 0 0 0 auto; max-width: 100%; max-height: 100dvh; top: 0; left: auto; right: 0; bottom: 0; }
-.cart-panel[open] { display: flex; transform: none; visibility: visible; }
+.cart-panel[open] { display: flex; height: 100dvh; translate: none; visibility: visible; }
 .cart-feedback { margin: .15rem 1.15rem .45rem; }
 .cart-feedback:empty { display: none; }
 .cart-summary .hint { margin: .35rem 0; }
@@ -28,7 +29,8 @@ fieldset.fields legend { padding-inline: .3rem; font-weight: 700; }
 .field-pair, .inline-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; align-items: end; }
 .inline-form { margin: .75rem 0; }
 .inline-form > :is(.form-feedback, .full-field) { grid-column: 1 / -1; }
-.panel-form .field, .inline-form .field { min-width: 0; }
+.field, .field :is(input, textarea, select) { min-width: 0; max-width: 100%; }
+.field input[type="checkbox"] { width: 1.2rem; min-height: 1.2rem; accent-color: #593270; }
 .field select[multiple] { min-height: 8rem; }
 .checkbox { display: flex; align-items: center; gap: .5rem; }
 .checkbox input { appearance: auto; width: 1.2rem; height: 1.2rem; }
@@ -68,3 +70,13 @@ main, dialog { overflow-wrap: break-word; }
 .cart-panel:not([open]) { display: none; }
 .cart-panel .cart-items { overflow-y: auto; }
 .account-section :is(.section-heading, #account-title, #admin-title) { scroll-margin-top: 6rem; }
+
+@media (max-width: 25rem) {
+  .site-header .brand { gap: .4rem; font-size: 1.05rem; }
+  .site-header .brand-mark { width: 2rem; height: 2rem; }
+  .site-header .brand strong { display: none; }
+  .header-inner { gap: .45rem; }
+  .header-actions .cart-trigger { gap: .2rem; padding-inline: .45rem; }
+  .header-actions .menu-toggle { width: 2.5rem; height: 2.5rem; }
+  .cart-item { grid-template-columns: 4rem minmax(0, 1fr); gap: .65rem; }
+}
