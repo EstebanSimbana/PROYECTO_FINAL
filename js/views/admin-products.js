@@ -42,7 +42,9 @@ function productFields(config, product = {}) {
   return [
     field('Nombre del arreglo', input('nombre', 'text', { required: true, maxlength: 100, value: product.nombre })),
     field('Descripción', node('textarea', { name: 'descripcion', rows: 2, maxlength: 500 }, product.descripcion ?? '')),
-    field('Precio final (USD)', input('precio', 'number', { min: .01, max: 99999999.99, step: .01, required: true, value: product.precio })),
+    field('PVP', node('p', { class: 'field-help' }, product.precio
+      ? 'PVP actual: ' + money(product.precio) + '. Se recalcula con un margen del 50 % al guardar la receta.'
+      : 'Se calcula automáticamente con un margen del 50 % sobre el último precio de compra de cada componente.')),
     field('Imagen (URL HTTPS o ruta de catálogo)', input('imagen', 'text', { maxlength: 500, value: product.imagen })),
     field('Estado', select('estado', config.estados, product.estado, { required: true })),
     node('fieldset', { class: 'fields' }, node('legend', {}, 'Ocasiones'), config.ocasiones.map(row =>
@@ -61,7 +63,7 @@ export function productsView(rows, components, { admin, submit, config }) {
       ...productFields(config), recipe.fieldset
     ], 'Crear arreglo', (data, form) => {
       const { componenteId, cantidad, categoria, ...inputs } = data;
-      return submit('/productos', 'POST', { ...inputs, precio: Number(inputs.precio), categorias: new FormData(form).getAll('categoria'), receta: recipe.read() });
+      return submit('/productos', 'POST', { ...inputs, categorias: new FormData(form).getAll('categoria'), receta: recipe.read() });
     })));
   }
   if (!rows.length) region.append(node('p', {}, 'Aún no hay arreglos.'));
@@ -74,7 +76,7 @@ export function productsView(rows, components, { admin, submit, config }) {
       card.append(
         actionForm(productFields(config, row), 'Guardar arreglo', (data, form) => {
           const { categoria, ...inputs } = data;
-          return submit(path, 'PUT', { ...inputs, precio: Number(data.precio), categorias: new FormData(form).getAll('categoria') });
+          return submit(path, 'PUT', { ...inputs, categorias: new FormData(form).getAll('categoria') });
         }),
         disclosure('Editar receta', actionForm(recipe.fieldset, 'Guardar receta', () => submit(path + '/receta', 'PUT', { receta: recipe.read() }))),
         row.estado === 'A' ? disclosure('Dar de baja', actionForm([], 'Confirmar baja', () => submit(path, 'DELETE'))) : ''
