@@ -2,12 +2,6 @@ const publishedOrigin = document.querySelector('meta[name="violetta-api"]')?.con
 const local = ['127.0.0.1', 'localhost'].includes(location.hostname);
 const origin = local ? 'http://' + location.hostname + ':5050' : publishedOrigin;
 const base = origin + '/api/v1';
-let token;
-
-export function acceptToken(value) {
-  token = value;
-}
-
 export class RequestError extends Error {
   constructor(message, status, details) {
     super(message);
@@ -22,7 +16,6 @@ export async function request(path, options = {}) {
   const { method = 'GET', body, key, auth = true } = options;
   const headers = { Accept: 'application/json' };
   if (method !== 'GET') headers['X-Violetta-Request'] = '1';
-  if (token) headers.Authorization = 'Bearer ' + token;
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (key) headers['Idempotency-Key'] = key;
 
@@ -30,7 +23,7 @@ export async function request(path, options = {}) {
   try {
     response = await fetch(base + path, {
       method, headers, body: body === undefined ? undefined : JSON.stringify(body),
-      credentials: 'omit', signal: AbortSignal.timeout(65000)
+      credentials: 'include', signal: AbortSignal.timeout(65000)
     });
   } catch {
     throw new RequestError('La API no respondió. Comprueba tu conexión y vuelve a intentar.', 0);

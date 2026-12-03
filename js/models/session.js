@@ -1,11 +1,10 @@
-import { acceptToken, request, sessionExpired } from './api.js';
+import { request, sessionExpired } from './api.js';
 
 export const session = new EventTarget();
 session.user = null;
 
-function setUser(user, token) {
+function setUser(user) {
   session.user = user;
-  acceptToken(token);
   session.dispatchEvent(new Event('change'));
 }
 
@@ -26,8 +25,14 @@ export async function restoreSession() {
 }
 
 export async function enter(mode, data) {
-  const { usuario, token } = await request('/auth/' + mode, { method: 'POST', body: data, auth: false });
-  setUser(usuario, token);
+  await request('/auth/' + mode, { method: 'POST', body: data, auth: false });
+  try {
+    const { usuario } = await request('/auth/me', { auth: false });
+    setUser(usuario);
+  } catch (error) {
+    if (error.status === 401) throw new Error('Permite la cookie de sesión de Violetta en tu navegador para iniciar sesión.');
+    throw error;
+  }
 }
 
 export async function exit() {

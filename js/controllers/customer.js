@@ -19,22 +19,47 @@ let sending = false;
 let draft = new Map();
 let orderPage = 1;
 
-function modalAddress(row) {
+let locations = {};
+let locationRequest = 0;
+function cityChoices(province, current = '') {
+  const cities = locations[province] ?? [];
+  const control = addressForm.elements.ciudad;
+  control.replaceChildren(option('', 'Selecciona una ciudad'), ...cities.map(city => option(city, city)));
+  control.disabled = !cities.length;
+  if (cities.includes(current)) control.value = current;
+}
+
+async function modalAddress(row) {
+  const turn = ++locationRequest;
   addressId = row?.id;
   addressForm.reset();
   qsa('[aria-invalid]', addressForm).forEach(control => control.removeAttribute('aria-invalid'));
-  if (row) {
-    for (const control of addressForm.elements) {
-      if (control.name === 'principal') control.checked = row.principal === 'S';
-      else if (control.name) control.value = row[control.name] ?? '';
-    }
+  const province = addressForm.elements.provincia;
+  province.replaceChildren(option('', 'Selecciona una provincia'));
+  cityChoices('');
+  if (row) for (const control of addressForm.elements) {
+    if (control.name === 'principal') control.checked = row.principal === 'S';
+    else if (control.name) control.value = row[control.name] ?? '';
   }
   qs('#address-title').textContent = row ? 'Editar dirección' : 'Agregar dirección';
-  status(addressDialogStatus);
   addressDialog.showModal();
+  status(addressDialogStatus, 'Cargando destinos…');
+  try {
+    const catalog = await shop.destinations();
+    if (turn !== locationRequest || !addressDialog.open) return;
+    locations = catalog;
+    if (row) {
+      locations[row.provincia] ??= [];
+      if (!locations[row.provincia].includes(row.ciudad)) locations[row.provincia].push(row.ciudad);
+    }
+    province.append(...Object.keys(locations).map(name => option(name, name)));
+    province.value = row?.provincia ?? '';
+    cityChoices(province.value, row?.ciudad);
+    status(addressDialogStatus);
+  } catch (error) { status(addressDialogStatus, error.message, true); }
 }
 
-async function refreshAddresses() {
+async function refreshAddresses(preferredId) {
   const turn = ++addressTurn;
   const addressList = qs('[data-addresses]');
   status(addressStatus, 'Cargando direcciones…');
@@ -42,7 +67,7 @@ async function refreshAddresses() {
     const rows = await shop.addresses();
     if (turn !== addressTurn || !canShop()) return;
     const selector = checkoutForm.elements.direccionId;
-    const previous = selector.value;
+    const previous = preferredId ? String(preferredId) : selector.value;
     selector.replaceChildren(option('', 'Selecciona una dirección'));
     addressList.replaceChildren();
     if (!rows.length) addressList.append(node('p', { class: 'hint' }, 'Guarda una dirección para solicitar entrega.'));
@@ -110,12 +135,8 @@ async function refreshOrders(page = 1, focusedId) {
 }
 
 function refreshCheckout() {
-  const delivery = checkoutForm.elements.tipo.value === 'DOMICILIO';
-  const fields = qs('[data-delivery-fields]', checkoutForm);
-  fields.hidden = !delivery;
-  fields.disabled = !delivery;
   qs('[data-checkout-total]').textContent = cart.data.cantidad
-    ? 'Total del pedido ' + money(delivery ? cart.data.total : cart.data.subtotal)
+    ? 'Total del pedido ' + money(cart.data.total)
     : 'Agrega al menos un arreglo al carrito.';
   qs('button[type="submit"]', checkoutForm).disabled = !cart.data.cantidad || sending;
 }
@@ -158,6 +179,10 @@ function syncCustomer() {
   if (shopEnabled) {
     checkoutForm.elements.nombreDestinatario.value = user.nombre + ' ' + user.apellido;
     checkoutForm.elements.telefonoDestinatario.value = user.telefono ?? '';
+    shop.options().then(({ franjas }) => {
+      const labels = { MANANA: 'Mañana', TARDE: 'Tarde', NOCHE: 'Noche' };
+      checkoutForm.elements.franja.replaceChildren(...franjas.map(slot => option(slot, labels[slot] ?? slot)));
+    }).catch(error => status(checkoutStatus, error.message, true));
     void refreshAddresses();
     void refreshOrders();
   }
@@ -166,7 +191,8 @@ function syncCustomer() {
 
 export function setupCustomer() {
   checkoutForm.elements.fechaProgramada.min = today();
-  checkoutForm.elements.tipo.addEventListener('change', refreshCheckout);
+  addressForm.elements.provincia.addEventListener('change', event => cityChoices(event.target.value));
+  qs('[data-checkout-address]').addEventListener('click', () => modalAddress());
   checkoutForm.addEventListener('input', event => {
     if (event.target.dataset.messageFor) draft.set(event.target.dataset.messageFor, event.target.value);
   });
@@ -185,11 +211,10 @@ export function setupCustomer() {
     status(addressDialogStatus, 'Guardando dirección…');
     try {
       const input = values(addressForm);
-      await shop.saveAddress(addressId, { ...input, principal: input.principal ? 'S' : 'N' });
+      const saved = await shop.saveAddress(addressId, { ...input, principal: input.principal ? 'S' : 'N' });
       addressDialog.close();
-      await refreshAddresses();
+      await refreshAddresses(saved.data.id);
       status(addressStatus, 'Dirección guardada.');
-      qs('[data-add-address]').focus();
     } catch (error) {
       formErrors(addressForm, addressDialogStatus, error);
     } finally {
@@ -202,23 +227,25 @@ export function setupCustomer() {
     if (sending || !canShop() || !cart.data.items.length) return;
     sending = true;
     refreshCheckout();
-    status(checkoutStatus, 'Confirmando pedido…');
-    const { metodoPago, observacion, direccionId, ...details } = values(checkoutForm);
-    const entrega = { ...details, ...(direccionId ? { direccionId: Number(direccionId) } : {}) };
+    status(checkoutStatus, 'Registrando el pago simulado…');
+    const { observacion, direccionId, ...details } = values(checkoutForm);
+    const entrega = { tipo: 'DOMICILIO', ...details, ...(direccionId ? { direccionId: Number(direccionId) } : {}) };
     const dedicatorias = cart.data.items.flatMap(({ producto }) => {
       const mensaje = draft.get(producto.id)?.trim();
       return mensaje ? [{ productoId: producto.id, mensaje }] : [];
     });
     checkoutKey ??= crypto.randomUUID();
     try {
-      const { data } = await shop.checkoutOrder({ metodoPago, observacion, entrega, dedicatorias }, checkoutKey);
+      const { data } = await shop.checkoutOrder({ metodoPago: 'TARJETA', observacion, entrega, dedicatorias }, checkoutKey);
       clearCheckout();
       if (canShop()) {
         checkoutForm.elements.nombreDestinatario.value = session.user.nombre + ' ' + session.user.apellido;
         checkoutForm.elements.telefonoDestinatario.value = session.user.telefono ?? '';
       }
       resetCart();
-      status(checkoutStatus, 'Pedido registrado. Número ' + data.id + '. Consulta el estado en Mis pedidos.');
+      window.dispatchEvent(new Event('violetta:catalogo'));
+      void refreshAddresses();
+      status(checkoutStatus, 'Pago simulado confirmado. Pedido ' + data.id + '. Consulta el estado en Mis pedidos.');
       await refreshOrders(1, data.id);
     } catch (error) {
       if (error.status > 0 && error.status < 500) checkoutKey = undefined;

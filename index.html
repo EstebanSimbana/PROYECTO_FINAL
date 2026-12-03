@@ -77,10 +77,6 @@
           <a class="text-link" href="#coleccion">Explorar todo <span aria-hidden="true">→</span></a>
         </div>
         <div class="occasion-grid">
-          <a href="#coleccion" data-filter-link="amor"><span aria-hidden="true">01</span><strong>Amor</strong><small>Detalles que acercan</small></a>
-          <a href="#coleccion" data-filter-link="cumpleanos"><span aria-hidden="true">02</span><strong>Cumpleaños</strong><small>Color para celebrar</small></a>
-          <a href="#coleccion" data-filter-link="gratitud"><span aria-hidden="true">03</span><strong>Gratitud</strong><small>Un gracias inolvidable</small></a>
-          <a href="#coleccion" data-filter-link="serenidad"><span aria-hidden="true">04</span><strong>Serenidad</strong><small>Acompañar con respeto</small></a>
         </div>
       </div>
     </section>
@@ -96,11 +92,6 @@
         </div>
 
         <div class="filters" role="group" aria-label="Filtrar arreglos">
-          <button class="filter-button is-active" type="button" data-filter="todos" aria-pressed="true" aria-current="true">Todos</button>
-          <button class="filter-button" type="button" data-filter="amor" aria-pressed="false">Amor</button>
-          <button class="filter-button" type="button" data-filter="cumpleanos" aria-pressed="false">Cumpleaños</button>
-          <button class="filter-button" type="button" data-filter="gratitud" aria-pressed="false">Gratitud</button>
-          <button class="filter-button" type="button" data-filter="serenidad" aria-pressed="false">Serenidad</button>
         </div>
 
         <p class="data-status" data-data-status role="status">Cargando catálogo…</p>
@@ -166,7 +157,7 @@
           <p>Completa los datos para identificar tu pedido y cuéntanos cómo quieres que sea ese momento especial.</p>
           <ul>
             <li>Revisa tu carrito antes de confirmar</li>
-            <li>Selecciona retiro o entrega a domicilio</li>
+            <li>Selecciona la dirección y el horario de entrega</li>
             <li>Consulta el estado en Mis pedidos</li>
           </ul>
         </div>
@@ -177,37 +168,23 @@
         </div>
 
         <form class="contact-form" data-checkout hidden>
-          <label class="field"><span>Modalidad</span>
-            <select name="tipo" required>
-              <option value="RETIRO">Retiro en tienda</option>
-              <option value="DOMICILIO">Entrega a domicilio</option>
-            </select>
-          </label>
-          <label class="field"><span>Fecha de entrega o retiro</span><input type="date" name="fechaProgramada" required></label>
-          <fieldset class="full-field fields" data-delivery-fields hidden disabled>
+          <label class="field"><span>Fecha de entrega a domicilio</span><input type="date" name="fechaProgramada" required></label>
+          <fieldset class="full-field fields" data-delivery-fields>
             <legend>Datos de envío</legend>
             <label class="field"><span>Dirección guardada</span><select name="direccionId" required></select></label>
-            <a href="#direcciones">Administrar direcciones</a>
+            <button class="button-secondary" type="button" data-checkout-address>Agregar dirección</button>
             <label class="field"><span>Destinatario</span><input name="nombreDestinatario" maxlength="100" required></label>
             <label class="field"><span>Teléfono del destinatario</span><input name="telefonoDestinatario" type="tel" maxlength="15" required></label>
             <label class="field"><span>Horario</span>
               <select name="franja" required>
-                <option value="MANANA">Mañana</option><option value="TARDE">Tarde</option><option value="NOCHE">Noche</option>
               </select>
             </label>
           </fieldset>
-          <label class="field"><span>Forma de pago</span>
-            <select name="metodoPago" required>
-              <option value="EFECTIVO">Efectivo al recibir</option>
-              <option value="TRANSFERENCIA">Transferencia de prueba</option>
-              <option value="TARJETA">Tarjeta de prueba</option>
-            </select>
-          </label>
           <label class="field full-field"><span>Observaciones (opcional)</span><textarea name="observacion" maxlength="500" rows="2"></textarea></label>
           <div class="full-field fields" data-dedications></div>
           <p class="full-field" data-checkout-total></p>
-          <p class="hint full-field">Demostración académica. Utiliza datos ficticios. Los pagos son de prueba.</p>
-          <button class="button" type="submit" disabled>Confirmar pedido</button>
+          <p class="hint full-field">Pago simulado para la demostración académica.</p>
+          <button class="button" type="submit" disabled>Pagar</button>
           <p class="form-status full-field" data-checkout-status role="status"></p>
         </form>
       </div>
@@ -281,8 +258,8 @@
     <form class="panel-form" data-address-form>
       <label class="field"><span>Alias (opcional)</span><input name="alias" maxlength="30" placeholder="Casa, oficina…"></label>
       <div class="field-pair">
-        <label class="field"><span>Provincia</span><input name="provincia" maxlength="60" required></label>
-        <label class="field"><span>Ciudad</span><input name="ciudad" maxlength="60" required></label>
+        <label class="field"><span>Provincia</span><select name="provincia" required></select></label>
+        <label class="field"><span>Ciudad</span><select name="ciudad" required></select></label>
       </div>
       <label class="field"><span>Calle principal</span><input name="callePrincipal" maxlength="120" required></label>
       <label class="field"><span>Calle secundaria (opcional)</span><input name="calleSecundaria" maxlength="120"></label>

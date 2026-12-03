@@ -1,7 +1,6 @@
 import { actionForm, button, disclosure, field, input, money, node, select } from './dom.js';
 
 const qty = { min: 0.01, max: 99999, step: 0.01, required: true };
-const statuses = [['A', 'Activo'], ['I', 'Inactivo']];
 
 export function recurringFields(rows, fieldsetTitle, render) {
   const group = node('div', { class: 'fields' });
@@ -39,26 +38,30 @@ function recipeFields(rows, components) {
   };
 }
 
-function productFields(product = {}) {
+function productFields(config, product = {}) {
   return [
     field('Nombre del arreglo', input('nombre', 'text', { required: true, maxlength: 100, value: product.nombre })),
     field('Descripción', node('textarea', { name: 'descripcion', rows: 2, maxlength: 500 }, product.descripcion ?? '')),
     field('Precio final (USD)', input('precio', 'number', { min: .01, max: 99999999.99, step: .01, required: true, value: product.precio })),
     field('Imagen (URL HTTPS o ruta de catálogo)', input('imagen', 'text', { maxlength: 500, value: product.imagen })),
-    field('Estado', select('estado', statuses, product.estado, { required: true }))
+    field('Estado', select('estado', config.estados, product.estado, { required: true })),
+    node('fieldset', { class: 'fields' }, node('legend', {}, 'Ocasiones'), config.ocasiones.map(row =>
+      node('label', { class: 'checkbox' }, input('categoria', 'checkbox', {
+        value: row.id, checked: product.categorias?.includes(row.id)
+      }), row.nombre)))
   ];
 }
 
-export function productsView(rows, components, { admin, submit }) {
+export function productsView(rows, components, { admin, submit, config }) {
   const region = node('div');
   if (admin) {
     const recipe = recipeFields([], components);
     region.append(disclosure('Crear arreglo', actionForm([
       field('Código del arreglo', input('id', 'text', { pattern: '[A-Z0-9][A-Z0-9_\\-]{0,9}', maxlength: 10, required: true })),
-      ...productFields(), recipe.fieldset
-    ], 'Crear arreglo', data => {
-      const { componenteId, cantidad, ...inputs } = data;
-      return submit('/productos', 'POST', { ...inputs, precio: Number(inputs.precio), receta: recipe.read() });
+      ...productFields(config), recipe.fieldset
+    ], 'Crear arreglo', (data, form) => {
+      const { componenteId, cantidad, categoria, ...inputs } = data;
+      return submit('/productos', 'POST', { ...inputs, precio: Number(inputs.precio), categorias: new FormData(form).getAll('categoria'), receta: recipe.read() });
     })));
   }
   if (!rows.length) region.append(node('p', {}, 'Aún no hay arreglos.'));
@@ -69,7 +72,10 @@ export function productsView(rows, components, { admin, submit }) {
       const path = '/productos/' + row.id;
       const recipe = recipeFields(row.receta, components);
       card.append(
-        actionForm(productFields(row), 'Guardar arreglo', data => submit(path, 'PUT', { ...data, precio: Number(data.precio) })),
+        actionForm(productFields(config, row), 'Guardar arreglo', (data, form) => {
+          const { categoria, ...inputs } = data;
+          return submit(path, 'PUT', { ...inputs, precio: Number(data.precio), categorias: new FormData(form).getAll('categoria') });
+        }),
         disclosure('Editar receta', actionForm(recipe.fieldset, 'Guardar receta', () => submit(path + '/receta', 'PUT', { receta: recipe.read() }))),
         row.estado === 'A' ? disclosure('Dar de baja', actionForm([], 'Confirmar baja', () => submit(path, 'DELETE'))) : ''
       );

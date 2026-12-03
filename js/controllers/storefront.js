@@ -1,27 +1,23 @@
-import { catalog } from '../models/shop.js';
+import { catalog, options } from '../models/shop.js';
 import { cart, loadCart, resetCart, updateCart } from '../models/cart.js';
 import { canShop, session } from '../models/session.js';
 import { openLogin } from './account.js';
 import { applyProductFilter, renderCart, renderProducts } from '../views/storefront.js';
-import { money, qs, qsa, status } from '../views/dom.js';
+import { button, node, money, qs, qsa, status } from '../views/dom.js';
 
 const grid = qs('[data-product-grid]');
 const cartDialog = qs('#cart-panel');
 const cartItems = qs('[data-cart-items]', cartDialog);
 const cartStatus = qs('[data-cart-live]');
 const closeCart = qs('[data-close-cart]');
-const filters = ['todos', 'amor', 'cumpleanos', 'gratitud', 'serenidad'];
+let filters = ['todos'];
+let catalogRequest = 0;
 let chosenFilter = 'todos';
 let busy = false;
 let pendingProduct;
 
 function setFilter(value) {
   chosenFilter = filters.includes(value) ? value : 'todos';
-  try {
-    sessionStorage.setItem('violetta-ocasion', chosenFilter);
-  } catch {
-    // Navegación privada y configuraciones de almacenamiento restrictivas.
-  }
   const count = applyProductFilter(grid, chosenFilter);
   for (const button of qsa('[data-filter]')) {
     const selected = button.dataset.filter === chosenFilter;
@@ -35,21 +31,35 @@ function setFilter(value) {
 }
 
 async function loadCatalog() {
+  const turn = ++catalogRequest;
   const feedback = qs('[data-data-status]');
   const retry = qs('[data-retry-catalog]');
   status(feedback, 'Cargando colección…');
   retry.hidden = true;
   grid.setAttribute('aria-busy', 'true');
   try {
-    const products = await catalog();
+    const [products, config] = await Promise.all([catalog(), options()]);
+    if (turn !== catalogRequest) return;
+    filters = ['todos', ...config.ocasiones.map(row => row.id)];
+    const filterButton = (id, name) => button(name, () => setFilter(id), 'filter-button', { 'data-filter': id });
+    qs('.filters').replaceChildren(filterButton('todos', 'Todos'), ...config.ocasiones.map(row => filterButton(row.id, row.nombre)));
+    qs('.occasion-grid').replaceChildren(...config.ocasiones.map((row, index) => {
+      const link = node('a', { href: '#coleccion' }, node('span', { 'aria-hidden': 'true' }, String(index + 1).padStart(2, '0')),
+        node('strong', {}, row.nombre), node('small', {}, row.detalle));
+      link.addEventListener('click', () => setFilter(row.id));
+      return link;
+    }));
     renderProducts(grid, products);
     status(feedback, products.length ? '' : 'Por el momento la colección está vacía.');
   } catch (error) {
+    if (turn !== catalogRequest) return;
     status(feedback, error.message, true);
     retry.hidden = false;
   } finally {
-    grid.setAttribute('aria-busy', 'false');
-    setFilter(chosenFilter);
+    if (turn === catalogRequest) {
+      grid.setAttribute('aria-busy', 'false');
+      setFilter(chosenFilter);
+    }
   }
 }
 
@@ -99,15 +109,10 @@ async function mutate(method, productId, quantity, show = false) {
 }
 
 export function setupStorefront() {
-  try {
-    chosenFilter = sessionStorage.getItem('violetta-ocasion') ?? 'todos';
-  } catch {
-    chosenFilter = 'todos';
-  }
   cart.addEventListener('change', drawCart);
   drawCart();
-  qsa('[data-filter]').forEach(button => button.addEventListener('click', () => setFilter(button.dataset.filter)));
-  qsa('[data-filter-link]').forEach(link => link.addEventListener('click', () => setFilter(link.dataset.filterLink)));
+  window.addEventListener('violetta:catalogo', loadCatalog);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) void loadCatalog(); });
   qs('[data-retry-catalog]').addEventListener('click', loadCatalog);
   qsa('[data-open-cart]').forEach(button => button.addEventListener('click', openCart));
   closeCart.addEventListener('click', () => cartDialog.close());

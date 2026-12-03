@@ -80,3 +80,8 @@ main, dialog { overflow-wrap: break-word; }
   .header-actions .menu-toggle { width: 2.5rem; height: 2.5rem; }
   .cart-item { grid-template-columns: 4rem minmax(0, 1fr); gap: .65rem; }
 }
+
+.admin-nav:has(.admin-group) { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); align-items: start; }
+.admin-group { display: flex; flex-wrap: wrap; align-items: start; gap: .3rem; }
+.admin-group strong { flex-basis: 100%; }
+.admin-group .button-secondary { font-size: .9rem; padding: .35rem .65rem; }

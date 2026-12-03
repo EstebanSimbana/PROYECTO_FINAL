@@ -10,3 +10,6 @@ export const orderHistory = page => get('/pedidos/mis-pedidos?limit=6&page=' + p
 export const orderCommand = (id, action, method, data) =>
   send('/pedidos/' + encodeURIComponent(id) + '/' + action, method, data);
 export const orderInvoice = id => get('/pedidos/' + encodeURIComponent(id) + '/factura');
+
+export const destinations = () => get('/destinos').then(result => result.data);
+export const options = () => get('/opciones').then(result => result.data);

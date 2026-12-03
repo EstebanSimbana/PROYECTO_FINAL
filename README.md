@@ -26,12 +26,17 @@ Los formularios tienen etiquetas y mensajes de validación. La interfaz incluye 
 
 GitHub Pages publica los archivos estáticos de la rama `main`. La etiqueta `violetta-api` de `index.html` indica el origen de Render. `js/models/api.js` usa el prefijo `/api/v1` y el backend permite el origen `https://estebansimbana.github.io`. Las cuentas, carritos y pedidos se guardan en PostgreSQL a través del backend.
 
-## Demostración
+## Demostración desde el lote hasta el domicilio
 
-1. Como cliente, agrega un arreglo, cambia la cantidad, confirma el pedido y revísalo en **Mis pedidos**.
-2. Como administrador, entra a **Administración** para consultar ese pedido y gestionar los arreglos.
-3. Usa datos ficticios. Los pagos y comprobantes corresponden al ejercicio académico.
+1. Entra como administrador. En **Compras y recepción → Registrar recepción**, selecciona el proveedor y el componente, indica la cantidad y registra el lote. La fecha de vencimiento se calcula a partir de la especie y la fecha de ingreso.
+2. En **Arreglos → Crear arreglo**, registra el precio, las ocasiones y la receta. Abre la colección para consultar su disponibilidad.
+3. Entra como cliente. Agrega el arreglo al carrito, pulsa **Finalizar compra** y selecciona una dirección guardada o **Agregar dirección**. Escoge la provincia, su ciudad, el destinatario y el horario. **Pagar** confirma el pago simulado y muestra el número de pedido.
+4. En **Administración → Pedidos y producción**, abre ese número y pulsa **Marcar en preparación**. **Ver orden de producción** muestra la receta reservada y los lotes consumidos. El comprobante queda disponible desde el pedido. Luego pulsa **Marcar listo para entrega** y **Marcar enviado**.
+5. En la cuenta cliente, abre **Mis pedidos → Actualizar pedidos**, elige el pedido enviado y pulsa **Confirmar que recibí mi pedido**. El historial muestra **Entregado** y la fecha efectiva.
+6. En **Kardex** se pueden consultar las salidas, su motivo y su pedido asociado. En **Direcciones y ciudades** se puede agregar un destino y seleccionarlo enseguida en la tienda.
 
-La entrega aplica sesiones de servidor según la excepción del criterio JWT confirmada para el proyecto. El README del backend documenta la autenticación, la API REST, CORS, las migraciones de Prisma y las 22 tablas del modelo.
+La restauración de sesión usa una cookie HTTP-only y consulta al servidor al recargar. El frontend solicita el catálogo, los filtros, los destinos, las opciones y las relaciones por API. El backend conserva el carrito, los pedidos y los datos de la simulación en PostgreSQL.
+
+[Mapa de las 22 tablas y sus pantallas](https://github.com/EstebanSimbana/VIOLETTA_BACKEND#correspondencia-entre-tablas-y-secciones) · [Reglas de inventario y permisos](https://github.com/EstebanSimbana/VIOLETTA_BACKEND#inventario-y-permisos-de-edición)
 
 `AUDITORIA.md` documenta la evaluación de la primera versión de la tienda.
